@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --highlight-color: #007bff;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- Header --- */
+.header {
+    text-align: center;
+    padding: 40px 0;
+}
+.header h1 { font-weight: 700; color: var(--highlight-color); }
+.header p { color: #b0b0b0; }
+
+/* --- Grid --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Card --- */
+.video-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden; /* Garante que o vídeo não saia pelas bordas arredondadas */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* --- O Player de Vídeo --- */
+.video-card video {
+    width: 100%;       /* Ocupa toda a largura do card */
+    height: auto;      /* Mantém a proporção correta do vídeo */
+    display: block;    /* Remove espaço extra embaixo do vídeo */
+    cursor: pointer;
+    background-color: #000;
+}
+
+/* --- Informações --- */
+.video-info { padding: 15px; }
+.video-info h3 { margin: 0 0 5px 0; font-size: 1.1em; font-weight: 700; }
+.video-info p { margin: 0; font-size: 0.9em; color: #999; }
